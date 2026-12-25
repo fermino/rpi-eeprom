@@ -1,0 +1,17 @@
+Drop the raspi-config hint from rpi-eeprom-update
+
+The release status line ends with "Use raspi-config to change the
+release". Arch has no raspi-config: the release is FIRMWARE_RELEASE_STATUS
+in /etc/default/rpi-eeprom-update.
+
+diff -u a/rpi-eeprom-update b/rpi-eeprom-update
+--- a/rpi-eeprom-update
++++ b/rpi-eeprom-update
+@@ -976,7 +976,6 @@
+    printBootloaderCurrentVersion
+    echo "    LATEST: $(date -u "-d@${BOOTLOADER_UPDATE_VERSION}") (${BOOTLOADER_UPDATE_VERSION})"
+    echo "   RELEASE: ${FIRMWARE_RELEASE_STATUS} (${FIRMWARE_IMAGE_DIR})"
+-   echo "            Use ${RPI_EEPROM_UPDATE_CONFIG_TOOL} to change the release."
+ 
+    if [ "${BCM_CHIP}" = 2711 ]; then
+       echo ""

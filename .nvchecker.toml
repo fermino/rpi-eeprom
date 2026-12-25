@@ -1,0 +1,12 @@
+# pkgver is the Raspberry Pi OS package version, from upstream's apt/<version>-<debrev>
+# tags (e.g. apt/28.41-1 -> 28.41), not from the per-SoC image releases (v2026.12.02-2712).
+# The Debian revision is dropped: a new one (-2) alone is not reported, see _debrev.
+# git ls-remote, not the GitHub API: no token or rate limit.
+[rpi-eeprom]
+source = "git"
+git = "https://github.com/raspberrypi/rpi-eeprom.git"
+use_max_tag = true
+include_regex = 'apt/[0-9.]+-[0-9]+'
+prefix = "apt/"
+from_pattern = '-[0-9]+$'
+to_pattern = ''

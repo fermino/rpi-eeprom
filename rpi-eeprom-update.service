@@ -1,0 +1,12 @@
+# Raspberry Pi OS' debian/rpi-eeprom.rpi-eeprom-update.service, without its
+# After=boot-firmware.mount (the /boot/firmware mount of Raspberry Pi OS)
+[Unit]
+Description=Check for Raspberry Pi EEPROM updates
+
+[Service]
+Type=oneshot
+RemainAfterExit=true
+ExecStart=/usr/bin/rpi-eeprom-update -s -a
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,8 @@
+*
+
+!.gitignore
+!.nvchecker.toml
+!.SRCINFO
+!*.patch
+!PKGBUILD
+!rpi-eeprom-update.service

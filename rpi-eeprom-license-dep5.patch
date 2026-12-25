@@ -1,0 +1,47 @@
+Make the DEP-5 LICENSE file machine-readable
+
+Upstream's LICENSE is a DEP-5 copyright file, but the uIP and MIT License
+paragraphs break the format: empty lines inside the uIP text (DEP-5 writes
+them as " ."), space-only lines inside the MIT text, and a space-only line
+instead of the empty one that must separate the two paragraphs. Parsers
+(python-debian) reject the file, and line-based extraction truncates uIP
+at its first empty line. No text changes, only the markup.
+
+diff -u a/LICENSE b/LICENSE
+--- a/LICENSE
++++ b/LICENSE
+@@ -73,7 +73,7 @@
+ License: uIP
+  Copyright (c) 2006, Swedish Institute of Computer Science.
+  All rights reserved.
+-
++ .
+  Redistribution and use in source and binary forms, with or without
+  modification, are permitted provided that the following conditions
+  are met:
+@@ -85,7 +85,7 @@
+  3. Neither the name of the Institute nor the names of its contributors
+     may be used to endorse or promote products derived from this software
+     without specific prior written permission.
+-
++ .
+  THIS SOFTWARE IS PROVIDED BY THE INSTITUTE AND CONTRIBUTORS ``AS IS'' AND
+  ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE
+  IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE
+@@ -97,13 +97,13 @@
+  LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY
+  OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF
+  SUCH DAMAGE.
+- 
++
+ License: MIT
+  QR Code generator library (C)
+- 
++ .
+  Copyright (c) Project Nayuki. (MIT License)
+  https://www.nayuki.io/page/qr-code-generator-library
+- 
++ .
+  Permission is hereby granted, free of charge, to any person obtaining a copy of
+  this software and associated documentation files (the "Software"), to deal in
+  the Software without restriction, including without limitation the rights to
