@@ -1,7 +1,7 @@
 pkgbase = rpi-eeprom
 	pkgdesc = Raspberry Pi bootloader EEPROM updater
 	pkgver = 28.41
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/raspberrypi/rpi-eeprom
 	arch = any
 	license = BSD-3-Clause
@@ -34,6 +34,9 @@ pkgname = rpi-eeprom-tools
 	optdepends = nano: default editor of rpi-eeprom-config --edit
 	optdepends = openssl: signing and verifying with rpi-eeprom-digest
 	optdepends = xxd: signing and verifying with rpi-eeprom-digest, rpi-otp-private-key -b
+	conflicts = rpi4-eeprom
+	conflicts = rpi5-eeprom
+	conflicts = rpi-eeprom-git
 	backup = etc/default/rpi-eeprom-update
 
 pkgname = rpi-eeprom-rpi4

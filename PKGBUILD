@@ -8,7 +8,7 @@ pkgname=(
 )
 pkgver=28.41
 _debrev=1  # Raspberry Pi OS package 28.41-1, tagged apt/28.41-1
-pkgrel=1
+pkgrel=2
 pkgdesc='Raspberry Pi bootloader EEPROM updater'
 arch=(any)
 url='https://github.com/raspberrypi/rpi-eeprom'
@@ -73,6 +73,9 @@ package_rpi-eeprom-tools() {
         'xxd: signing and verifying with rpi-eeprom-digest, rpi-otp-private-key -b'
     )
     backup=(etc/default/rpi-eeprom-update)
+    # Same scripts and /etc/default/rpi-eeprom-update: Arch Linux ARM's
+    # packages and the AUR's master build
+    conflicts=(rpi4-eeprom rpi5-eeprom rpi-eeprom-git)
 
     cd "$_src"
 
